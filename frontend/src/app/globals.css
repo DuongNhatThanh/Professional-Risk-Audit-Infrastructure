@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (space-separated RGB so Tailwind opacity modifiers work, e.g. bg-accent/10) */
+:root {
+  --canvas: 247 248 250;
+  --surface: 255 255 255;
+  --subtle: 242 244 247;
+  --line: 228 231 236;
+  --ink: 16 24 40;
+  --muted: 102 112 133;
+  --accent: 29 78 216;
+  --on-accent: 255 255 255;
+  --stable: 3 152 85;
+  --elevated: 220 104 3;
+  --critical: 217 45 32;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: 11 13 18;
+    --surface: 19 22 29;
+    --subtle: 27 31 40;
+    --line: 39 44 56;
+    --ink: 230 232 238;
+    --muted: 139 147 167;
+    --accent: 120 156 255;
+    --on-accent: 11 13 18;
+    --stable: 50 213 131;
+    --elevated: 253 176 34;
+    --critical: 249 112 102;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent/90;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-ink hover:bg-subtle;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold text-ink;
+  }
+}
